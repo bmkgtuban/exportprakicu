@@ -1,0 +1,24 @@
+ .tabs {
+    justify-content: center;
+    margin: 0 auto 25px;  }
+        
+        .tab-btn {
+    display: inline-flex;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: #EFF7FA;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+        }
+        .tab-btn.active { background: #fff; border-bottom: 1px solid #fff; font-weight: bold; }
+        .tab-content { margin-top: 20px; display: none; }
+        .tab-content.active { margin-top: 20px; display: block; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+        th, td { border: 1px solid #ccc; padding: 6px; text-align: center; vertical-align: top; color: #000000 }
+        th { background-color: #EFF7FA; }
+        img { width: 32px; cursor: pointer; }
+        .detail { display: none; font-size: 12px; margin-top: 4px; line-height: 1.3;
+}

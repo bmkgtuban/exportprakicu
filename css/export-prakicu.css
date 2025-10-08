@@ -1,0 +1,544 @@
+/* ===== BODY & LAYOUT (grid) ===== */
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 19px;
+  background: #f4f6f8;
+  margin: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  overflow-x: hidden;
+  grid-template-columns: 350px 1fr; /* kiri sidebar, kanan preview */
+  grid-template-rows: auto;         /* 1 baris saja */
+  min-height: 100vh;                /* biar sidebar ikut full tinggi */
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar {
+    grid-column: 1;
+  grid-row: 1;
+  width: 350px;  /* sudah diperlebar */
+  background: #1e293b;
+  color: #f1f5f9;
+  height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #334155;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-y: auto; /* biar bisa scroll kalau konten panjang */
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #64748b #1e293b;
+}
+
+/* Pastikan semua form element tidak meluber keluar sidebar */
+.sidebar select,
+.sidebar textarea,
+.sidebar input,
+.sidebar button {
+  width: 100%;
+  max-width: 100%;  /* kunci supaya tidak melebihi sidebar */
+  box-sizing: border-box;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.logo img { width: 40px; height: 40px; }
+.logo-text { font-size: 1.2rem; font-weight: 600; }
+
+/* ===== ACCORDION ===== */
+.accordion-header {
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: #000000;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+.accordion-header:hover { background: #cacaca; }
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.3s ease;
+  background: #1e293b;
+  padding: 0 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.accordion-content.open { padding: 12px; }
+
+/* labels & controls inside accordion */
+.controls label,
+.accordion-content label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+select, button {
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+button {
+  border: none;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+button:hover { background: #2980b9; }
+
+.btn-download {
+  background: #0ea5e9;
+  color: white;
+  margin-top: 12px;
+}
+.btn-download:hover { background: #0284c7; transform: scale(1.03); }
+
+select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* ===== PREVIEW AREA ===== */
+.preview-wrapper {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-height: 100vh;
+  background: #f4f6f8;
+    width: 100%;
+}
+
+.page-wrapper {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  
+}
+
+.page-wrapper.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page {
+  width: 1280px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  height: auto;
+  margin: 0 auto 40px;
+}
+
+
+.header img, .footer img { width: 100%; height: auto; display: block; }
+.content { padding: 0px 60px; }
+
+.legend img { width: 70%; height: auto; display: block; margin: 20px auto; }
+
+.footer { position: relative; width: 100%; }
+.footer-text {
+  position: absolute; bottom: 45px; left: 8%;
+  color: white; font-size: 20px; font-weight: 700; pointer-events: none;
+}
+
+/* Text inputs & buttons */
+.text-input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 5px;
+  background: #0f172a;
+  color: #f1f5f9;
+  resize: none;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.text-input:focus { border-color: #3498db; outline: none; box-shadow: 0 0 5px rgba(52,152,219,0.4); }
+
+.button-group { display: flex; gap: 10px; margin-bottom: 15px; }
+.btn-input, .btn-clear {
+  flex: 1; padding: 10px 0; font-weight: 600; border: none; border-radius: 8px; color: white; cursor: pointer;
+}
+.btn-input { background: #3498db; font-size: .85rem; transition: background .3s; }
+.btn-input:hover { background: #2980b9; }
+.btn-clear { background: #e74c3c; transition: background .2s; }
+.btn-clear:hover { background: #c0392b; }
+
+.extra-text-wrapper {
+  width: 100%; padding: 10px 0; text-align: center;
+  font-size: 20px; line-height: 1.4; color: #000; margin-right: .3rem;
+}
+.extra-text { word-wrap: break-word; margin: 10px 0; font-size: 20px; font-weight: 500; }
+
+/* Footer sidebar */
+.sidebar-footer {
+  font-size: 0.8rem; text-align: center; padding: 16px 0 20px; color: #ffffff; border-top: 1px solid #334155;
+}
+
+
+/* ===== PERAIRAN INFO TEXT ===== */
+.perairan-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #000;
+  text-align: center;
+  margin: 0.8rem 0;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.perairan-text b {
+  display: inline;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+/* ===== MOBILE / HP ===== */
+@media (max-width: 640px) {
+  body {
+    display: flex !important;     /* override grid jadi flex */
+    flex-direction: column;       /* susun vertikal */
+    min-height: 100dvh;           /* isi penuh layar */
+    
+  }
+
+  .sidebar {
+    width: 100%;
+    position: relative;           /* bukan fixed */
+    padding: 16px;
+    overflow-y: auto;             /* bisa scroll kalau panjang */
+    max-height: none;         /* jangan dibatasi */
+    left: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .preview-wrapper {
+    flex: 1;                      /* ambil sisa ruang */
+    width: 100%;
+    padding: 16px;
+    margin: 0;
+  }
+
+    .social-wrapper {
+    overflow: visible !important;   /* biar semua konten tampil */
+    transform: scale(0.5);          /* tetap kecil */
+    transform-origin: top center;
+    width: 100%;                    /* full lebar layar */
+  }
+
+  #social-preview {
+    overflow-y: auto;               /* bisa scroll */
+    max-height: none;               /* jangan dibatasi */
+  }
+
+
+  /* Scrollable sidebar jika panjang */
+  .sidebar {
+    overflow-y: auto;
+    max-height: 100vh;
+  }
+}
+
+/* ===== GLOBAL LIGHT SCROLLBAR (untuk body & preview) ===== */
+
+/* Firefox */
+body, .preview-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f4f6f8;
+}
+
+/* Chrome, Edge, Safari */
+body::-webkit-scrollbar,
+.preview-wrapper::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body::-webkit-scrollbar-track,
+.preview-wrapper::-webkit-scrollbar-track {
+  background: #f4f6f8;
+}
+
+body::-webkit-scrollbar-thumb,
+.preview-wrapper::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 10px;
+  border: 2px solid #f4f6f8;
+}
+
+body::-webkit-scrollbar-thumb:hover,
+.preview-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #64748b;
+}
+
+
+/* ===== DARK SCROLLBAR KHUSUS SIDEBAR ===== */
+
+
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #64748b;
+  border-radius: 10px;
+  border: 2px solid #1e293b;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.3s ease;
+  padding: 0 12px;
+}
+
+.accordion-content.open {
+  max-height: 1200px; /* kasih nilai cukup besar supaya semua input muat */
+  padding: 12px;
+}
+
+
+/* preview default disembunyikan */
+
+#social-preview {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  flex-direction: column;
+  width: 100%;
+  min-height: 400px;
+  justify-content: center;
+  
+}
+
+.social-wrapper {
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  transform: scale(0.5);     /* kecilin */
+  transform-origin: top center;
+  padding: 15px;
+  display: flex;              /* lebih rapi untuk centering */
+  width: fit-content;         /* ✅ biar shrink sesuai isi */            /* buffer antar elemen */
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 20px;
+  
+}
+.social-page {
+  width: 1280px;           /* ukuran asli desain (bukan 100%) */
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  position: relative;   /* penting supaya overlay absolute ikut ke sini */
+}
+.social-page .header img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* gambar background isi penuh */
+  display: block;
+}
+
+.social-page .content {
+  padding: 0 5px;   /* lebih tipis */
+}
+
+.page-preview {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.page-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.social-page {
+  width: 1280px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  position: relative; /* parent untuk absolute */
+}
+
+
+.overlay-text {
+  position: absolute;
+   top: 0; 
+    left: 50%;                      /* geser titik anchor ke tengah */
+    width: 100%;  /* biar selebar page */
+  transform: translateX(-50%);
+  font-family: 'Inter', sans-serif;
+  font-size: 50px;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+    padding: 50px; /* atur jarak bebas dari tepi */
+  box-sizing: border-box;
+}
+
+.cuaca-wrapper {
+  width: 100%;
+  padding: 0 20px;         /* kasih jarak kanan kiri */
+  box-sizing: border-box;  /* biar padding ikut dihitung dalam width */
+}
+
+.cuaca-wrapper table {
+  width: 100%;             /* tabel full sesuai wrapper */
+  border-collapse: collapse;
+}
+
+.social-page.socmed .overlay-text {
+  padding-top: 50px;   /* geser isi overlay ke bawah */
+}
+
+
+.social-page.socmed .cuaca-wrapper th {
+  font-size: 27px !important;   /* header lebih besar */
+  font-weight: normal;
+}
+
+.social-page.socmed .cuaca-wrapper td {
+  font-size: 27px !important;  /* isi lebih kecil */
+  font-weight: normal;
+}
+
+#social-page-1 .overlay-text {
+  font-family: 'Oswald', sans-serif;   /* font khusus hanya di page 1 */               /* lebih besar */
+  font-weight: bold;
+  color: #222;
+  text-align: center;              /* kalau mau center */
+}
+
+/* Peringatan dini cuaca (kuning) full-width banner */
+[id^="social-page-"] .extra-text-wrapper {
+  display: block;           /* full lebar */
+  width: 100%;              /* menempel ke tepi page */
+  font-size: 25px;
+  color: #000;              /* teks hitam */
+  background: #ffe694;      /* kuning pucat */
+  border: 2px solid #ffcc00; /* garis tepi kuning lebih pekat */
+  border-radius: 0;         /* ujung menempel ke tepi page */
+  padding: 10px 15px;
+  margin: 15px 0;
+  text-align: center;       /* teks di tengah */
+  box-sizing: border-box;   /* supaya border nggak melebihi lebar */
+}
+
+/* Teks input ekstra */
+[id^="social-page-"] .extra-text-wrapper .extra-text {
+  font-size: inherit;
+  font-weight: normal;      /* biar beda sama judul "Peringatan Dini Cuaca:" */
+}
+
+/* Banner biru full-width */
+[id^="social-page-"] .perairan-wrapper {
+  display: block;
+  width: 100%;
+  background: #0077b6;
+  border: 2px solid #023e8a;
+  border-radius: 0;
+  padding: 10px 15px;
+  margin: 15px 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Teks PHP di dalam banner */
+[id^="social-page-"] .perairan-wrapper .perairan-text {
+  font-size: 25px !important;
+  color: #fff !important;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+/* 🔹 Peringatan dini di halaman prakiraan */
+.page .extra-text-wrapper {
+  display: block;
+  width: 100%;
+  font-size: 22px;
+  color: #000;
+  padding: 10px 25px;   /* 👉 kasih padding kiri-kanan */
+  margin: 15px 0;
+  text-align: center;
+  box-sizing: border-box;
+  background: none;     /* kalau tanpa kotak */
+  border: none;
+}
+
+/* 🔹 Info perairan di halaman prakiraan */
+.page .perairan-text {
+  font-size: 22px;
+  line-height: 1.4;
+  color: #005f99;      /* biru teks biar beda */
+  padding: 0 25px;
+  margin: 15px 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
